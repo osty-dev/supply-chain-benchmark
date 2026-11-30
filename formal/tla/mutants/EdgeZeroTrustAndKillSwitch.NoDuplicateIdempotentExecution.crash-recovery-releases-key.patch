@@ -1,0 +1,11 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -164,7 +164,7 @@
+ 
+ RecoverInterrupted ==
+     /\ \E key \in Keys : idem[key] = "IN_PROGRESS"
+-    /\ idem' = [k \in Keys |-> IF idem[k] = "IN_PROGRESS" THEN "INTERRUPTED" ELSE idem[k]]
++    /\ idem' = [k \in Keys |-> IF idem[k] = "IN_PROGRESS" THEN "NONE" ELSE idem[k]]
+     /\ UNCHANGED <<verdictVars, killVars, claimedInPolicy, commandScope, claims, executions, rolledBack, link, audit>>
+ 
+ MoveLink(next) ==

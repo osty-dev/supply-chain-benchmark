@@ -1,0 +1,40 @@
+{
+  "SchemaVersion": 2,
+  "ArtifactName": "registry.example.com/benchmark/api:deb12u2",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "OS": {
+      "Family": "debian",
+      "Name": "12.5"
+    }
+  },
+  "Results": [
+    {
+      "Target": "registry.example.com/benchmark/api:deb12u2 (debian 12.5)",
+      "Class": "os-pkgs",
+      "Type": "debian",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2024-5535",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.0.11-1~deb12u2",
+          "FixedVersion": "3.0.12",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: SSL_select_next_proto buffer overread",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-5535"
+        },
+        {
+          "VulnerabilityID": "CVE-2024-5535",
+          "PkgName": "libssl3",
+          "InstalledVersion": "3.0.11-1~deb12u2",
+          "FixedVersion": "3.0.12",
+          "Status": "fixed",
+          "Severity": "MEDIUM",
+          "Title": "openssl: SSL_select_next_proto buffer overread",
+          "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-5535"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+apiVersion: osty.io/v1
+kind: FleetPolicy
+
+supplyChain:
+  defaultCooldownHours: 48
+  fastTrackVerifiedKEV: true
+  blockVerdicts: [CONFIRMED_MALICIOUS, QUARANTINED_HIGH_RISK]
+  blockLicenseChanges: true
+  allowedLicenses: [Apache-2.0, MIT, BSD-3-Clause, ISC]
+  proxyFailureMode:
+    prodCI: FAIL_CLOSED
+    devLaptop: FAIL_CLOSED
+
+cadence:
+  maintenanceTrain:
+    schedule: "every Tuesday 09:00 UTC"
+    coalesceSeverities: [MEDIUM, LOW]
+  fastTrackSeverities: [CRITICAL, HIGH]
+
+ciGovernor:
+  maxConcurrentCampaignRuns: 2
+  routineBudgetPercent: 10
+  kevBurstBudgetPercent: 30
+  flakeControlRerun: true
+
+autonomy:
+  defaultTier: VERIFIED_PR
+  tiers: {}
+
+patchVerifier:
+  allowAgenticCodeMigrations: false
+  agenticMigrationMaxAutonomy: OBSERVE
+  forbiddenPaths:
+    - ".github/workflows/**"
+  forbidUnlistedDependencies: true
+  forbidNewShellOrNetworkPrimitives: true
+
+killSwitch:
+  autoFreezeProxyOnConfirmedMalicious: true
+  autoRollbackStatelessWorkloads: true
+  statefulMigrationAction: CONTAIN_ONLY
+  requireDualControlForBroadRollback: true

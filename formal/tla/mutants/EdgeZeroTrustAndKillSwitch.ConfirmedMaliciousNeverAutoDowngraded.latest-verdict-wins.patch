@@ -1,0 +1,11 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -88,7 +88,7 @@
+ 
+ AutomatedVerdict(v) ==
+     /\ phase = "IDLE"
+-    /\ verdict' = Max(verdict, v)
++    /\ verdict' = v
+     /\ prevVerdict' = verdict
+     /\ verdictCause' = "auto"
+     /\ UNCHANGED <<killVars, busVars, link, audit>>

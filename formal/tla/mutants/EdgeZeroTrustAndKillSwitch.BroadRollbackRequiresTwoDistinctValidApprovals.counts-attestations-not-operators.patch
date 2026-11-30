@@ -1,0 +1,11 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -45,7 +45,7 @@
+ Max(a, b) == IF a >= b THEN a ELSE b
+ 
+ VerifiedAttestations == {x \in attestations : x.valid}
+-PolicyDualControlSatisfied == Cardinality({a.op : a \in VerifiedAttestations}) >= 2
++PolicyDualControlSatisfied == Cardinality(VerifiedAttestations) >= 2
+ RollbackPlan == {t \in Targets : plan[t] = "ROLLBACK"}
+ ContainPlan == {t \in Targets : plan[t] = "CONTAIN"}
+ BroadRollback == Cardinality(RollbackPlan) > 1
