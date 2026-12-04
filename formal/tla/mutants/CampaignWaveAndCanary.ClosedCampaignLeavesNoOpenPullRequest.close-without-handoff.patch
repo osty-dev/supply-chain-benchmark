@@ -1,0 +1,12 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -279,8 +279,7 @@
+ CloseCampaign ==
+     /\ ~closed /\ wave = MaxWave /\ awaiting = 0 /\ WaveSettled /\ ~paused
+     /\ closed' = TRUE
+-    /\ status' = [t \in Targets |-> IF status[t] \in HandOffStatuses THEN "HANDED_OFF" ELSE status[t]]
+-    /\ UNCHANGED <<done, dispatchVars, canaryVars, wave, awaiting, halted, approved, haltApproved, resumed, paused, haltedAwait>>
++    /\ UNCHANGED <<status, done, dispatchVars, canaryVars, wave, awaiting, halted, approved, haltApproved, resumed, paused, haltedAwait>>
+ 
+ Next ==
+     \/ \E t \in Targets :

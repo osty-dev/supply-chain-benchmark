@@ -1,0 +1,11 @@
+--- a/CampaignRunControlAndApprovalSession.tla
++++ b/CampaignRunControlAndApprovalSession.tla
+@@ -210,7 +210,7 @@
+     /\ RecordAwaiting
+ 
+ CloseWaveApproval ==
+-    IF SessionOpen THEN Settle(waveApproval, "EXPIRED") ELSE UNCHANGED <<session, settles>>
++    IF waveApproval # 0 THEN Settle(waveApproval, "EXPIRED") ELSE UNCHANGED <<session, settles>>
+ 
+ LeaveGate ==
+     /\ pc = "waiting" /\ Released

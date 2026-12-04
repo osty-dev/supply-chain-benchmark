@@ -1,0 +1,11 @@
+--- a/IntelBundleAndCutover.tla
++++ b/IntelBundleAndCutover.tla
+@@ -64,7 +64,7 @@
+     /\ SigOK(e, b)
+ 
+ Ingest(e, b, strict) ==
+-    IF e.held[b.seq] = b THEN [ok |-> TRUE, e |-> e]
++    IF e.held[b.seq] = b THEN [ok |-> TRUE, e |-> [e EXCEPT !.head = b.seq]]
+     ELSE IF ~Linkable(e, b) THEN [ok |-> FALSE, e |-> e]
+     ELSE IF strict /\ ~RecordOK(e, b.rec) THEN [ok |-> FALSE, e |-> e]
+     ELSE LET linked == [e EXCEPT !.head = b.seq,

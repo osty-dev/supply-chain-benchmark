@@ -1,0 +1,11 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -34,7 +34,7 @@
+ Published(e) == {b \in 1..published : ecoOf[b] = e}
+ Stored(e) == {b \in stored : ecoOf[b] = e}
+ 
+-Cursor(e) == Max(Stored(e) \cup {s.floor : s \in {k \in skips : k.eco = e}})
++Cursor(e) == Max(stored \cup {s.floor : s \in skips})
+ 
+ LatestStored(e) == Max(Stored(e))
+ 

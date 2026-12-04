@@ -1,0 +1,11 @@
+--- a/CampaignRunControlAndApprovalSession.tla
++++ b/CampaignRunControlAndApprovalSession.tla
+@@ -197,7 +197,7 @@
+ Resume ==
+     /\ MainYielded /\ pc # "finished"
+     /\ "OPERATOR_PAUSE" \in reasons
+-    /\ reasons' = reasons \ {"OPERATOR_PAUSE"}
++    /\ reasons' = reasons \ {"OPERATOR_PAUSE", "KILL_SWITCH_HALT"}
+     /\ RecordClears("Resume")
+     /\ UNCHANGED <<pc, wave, haltSeen, sessionVars, signed, left, counted, countedTokens, settles>>
+     /\ RecordAwaiting

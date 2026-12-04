@@ -1,0 +1,14 @@
+--- a/IntelBundleAndCutover.tla
++++ b/IntelBundleAndCutover.tla
+@@ -58,9 +58,8 @@
+       [] OTHER -> e
+ 
+ Linkable(e, b) ==
+-    /\ e.held[b.seq] = None
+-    /\ b.seq = e.head + 1
+-    /\ e.held[e.head].id = b.prev
++    /\ b.seq <= e.head + 1
++    /\ e.held[b.seq - 1].id = b.prev
+     /\ SigOK(e, b)
+ 
+ Ingest(e, b, strict) ==

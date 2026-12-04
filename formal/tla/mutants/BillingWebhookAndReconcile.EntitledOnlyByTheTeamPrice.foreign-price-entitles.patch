@@ -1,0 +1,11 @@
+--- a/BillingWebhookAndReconcile.tla
++++ b/BillingWebhookAndReconcile.tla
+@@ -59,7 +59,7 @@
+ 
+ BoundTo(s, st) == bound = "none" \/ bound = s \/ (state = "CANCELED" /\ st = "ACTIVE")
+ 
+-TeamPriceRemoved(st, tp) == ~tp /\ st # "CANCELED"
++TeamPriceRemoved(st, tp) == FALSE
+ 
+ TargetState(s, st, tp) ==
+     CASE TeamPriceRemoved(st, tp) /\ state = "FREE" -> "FREE"

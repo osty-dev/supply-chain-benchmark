@@ -1,0 +1,14 @@
+--- a/EdgeMergeLineageAndWorkloadBinding.tla
++++ b/EdgeMergeLineageAndWorkloadBinding.tla
+@@ -97,9 +97,8 @@
+     /\ UNCHANGED <<branchVars, opened, prLineage, foreignPRs, workloadVars>>
+ 
+ Redeploy(w, r) ==
+-    /\ Owner[w] = r
+-    /\ BoundTier(w) \in AutonomousTiers
+-    /\ deployed' = deployed \cup {<<w, BoundTier(w)>>}
++    /\ RepoTier[r] \in AutonomousTiers
++    /\ deployed' = deployed \cup {<<w, RepoTier[r]>>}
+     /\ UNCHANGED <<branchVars, prVars, evaluated>>
+ 
+ EvaluateCanary(w, r) ==

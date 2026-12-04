@@ -1,0 +1,12 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -75,8 +75,7 @@
+ GateTreatsAsBroad(scope, labels) ==
+     LET cumulative == storedRollbacks \cup scope
+         production == {t \in cumulative : CumulativeClass(t, scope, labels) # "NONPROD"}
+-    IN \/ \E t \in cumulative : CumulativeClass(t, scope, labels) = "TIER0"
+-       \/ Cardinality(production) > 1
++    IN \/ Cardinality(production) > 1
+        \/ Cardinality(production) = 1 /\ ~allowSingle
+ ApprovalScope(scope) == scope \cup {t \in storedRollbacks : StoredClass(t) # "NONPROD"}
+ 

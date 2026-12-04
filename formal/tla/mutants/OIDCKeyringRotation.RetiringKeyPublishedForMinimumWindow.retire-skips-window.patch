@@ -1,0 +1,11 @@
+--- a/OIDCKeyringRotation.tla
++++ b/OIDCKeyringRotation.tla
+@@ -194,7 +194,7 @@
+     /\ UNCHANGED <<boundVars, now, leader, pubAt, unpersisted, fresh, dbPubAt, intents, journal, firstObserved, badSigns>>
+     /\ RecordHistory
+ 
+-RetiringWindowElapsed(r, k) == now >= view[r][k].ra + MinRetiringPublication
++RetiringWindowElapsed(r, k) == TRUE
+ 
+ Retire(r, k) ==
+     /\ r = leader

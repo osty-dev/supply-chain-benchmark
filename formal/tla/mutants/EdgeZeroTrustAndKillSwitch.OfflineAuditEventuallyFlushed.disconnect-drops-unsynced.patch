@@ -1,6 +1,6 @@
 --- a/EdgeZeroTrustAndKillSwitch.tla
 +++ b/EdgeZeroTrustAndKillSwitch.tla
-@@ -175,7 +175,11 @@
+@@ -254,7 +254,11 @@
  BeginConnect == MoveLink("CONNECTING")
  CompleteConnect == MoveLink("CONNECTED")
  HandshakeFails == link = "CONNECTING" /\ MoveLink("DISCONNECTED")
@@ -9,7 +9,7 @@
 +    /\ link = "CONNECTED"
 +    /\ link' = "DISCONNECTED"
 +    /\ audit' = [k \in Keys |-> IF audit[k] = "PENDING" THEN "NONE" ELSE audit[k]]
-+    /\ UNCHANGED <<verdictVars, killVars, busVars>>
++    /\ UNCHANGED <<verdictVars, killVars, busVars, campaignVars>>
  
  Flush ==
      /\ link = "CONNECTED"

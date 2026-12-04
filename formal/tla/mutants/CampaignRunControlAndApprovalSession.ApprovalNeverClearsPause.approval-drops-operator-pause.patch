@@ -1,0 +1,11 @@
+--- a/CampaignRunControlAndApprovalSession.tla
++++ b/CampaignRunControlAndApprovalSession.tla
+@@ -80,7 +80,7 @@
+     /\ session' = [session EXCEPT ![s] = to]
+     /\ settles' = [settles EXCEPT ![s] = IF @ < 2 THEN @ + 1 ELSE @]
+ 
+-ApproveControl(w) == reasons' = IF AwaitsApprovalFor(w) THEN reasons \ ApprovalHolds ELSE reasons
++ApproveControl(w) == reasons' = IF AwaitsApprovalFor(w) THEN {} ELSE reasons
+ 
+ Arm ==
+     IF AwaitsApprovalFor(wave) /\ ~SessionOpen /\ nextSid \in Sids

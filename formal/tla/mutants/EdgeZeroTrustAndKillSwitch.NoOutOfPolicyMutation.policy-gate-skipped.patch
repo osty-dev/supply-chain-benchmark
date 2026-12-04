@@ -1,10 +1,10 @@
 --- a/EdgeZeroTrustAndKillSwitch.tla
 +++ b/EdgeZeroTrustAndKillSwitch.tla
-@@ -138,7 +138,6 @@
- Deliver(key, compliant, scope) ==
+@@ -215,7 +215,6 @@
+ Deliver(key, compliant, scope, labels) ==
      /\ phase \in CommandPhases /\ link = "CONNECTED"
-     /\ idem[key] = "NONE"
--    /\ PolicyAllows(key, compliant, scope)
+     /\ idem[key] = "NONE" /\ ArrivalOrder(key)
+-    /\ PolicyAllows(key, compliant, scope, labels)
      /\ idem' = [idem EXCEPT ![key] = "IN_PROGRESS"]
-     /\ claimedInPolicy' = [claimedInPolicy EXCEPT ![key] = PolicyAllows(key, compliant, scope)]
+     /\ claimedInPolicy' = [claimedInPolicy EXCEPT ![key] = PolicyAllows(key, compliant, scope, labels)]
      /\ commandScope' = [commandScope EXCEPT ![key] = scope]

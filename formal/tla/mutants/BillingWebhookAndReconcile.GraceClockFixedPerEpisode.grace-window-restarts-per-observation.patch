@@ -1,0 +1,13 @@
+--- a/BillingWebhookAndReconcile.tla
++++ b/BillingWebhookAndReconcile.tla
+@@ -81,8 +81,8 @@
+     /\ TargetState(s, st, tp) # "INVALID"
+     /\ CanTransition(state, TargetState(s, st, tp))
+ 
+-GraceSince(occurred) == IF state = "TEAM_PAST_DUE" /\ since # 0 THEN since ELSE occurred
+-GraceUntil(occurred) == IF state = "TEAM_PAST_DUE" /\ since # 0 THEN expires ELSE occurred + GraceTicks
++GraceSince(occurred) == occurred
++GraceUntil(occurred) == occurred + GraceTicks
+ 
+ RecordedProviderStatus(st, tp, target) ==
+     CASE ~TeamPriceRemoved(st, tp) -> st

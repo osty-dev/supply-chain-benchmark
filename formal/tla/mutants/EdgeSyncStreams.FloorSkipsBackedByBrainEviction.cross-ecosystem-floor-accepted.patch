@@ -1,0 +1,10 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -54,7 +54,6 @@
+ 
+ AcceptsFloor(claim, e) ==
+     /\ claim.signed
+-    /\ claim.eco = e
+     /\ claim.floor > Cursor(e)
+ 
+ ContinuesChain(e, b) ==

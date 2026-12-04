@@ -1,11 +1,11 @@
 --- a/CampaignWaveAndCanary.tla
 +++ b/CampaignWaveAndCanary.tla
-@@ -170,7 +170,7 @@
+@@ -228,7 +228,7 @@
  
  RolloutRejectedAfterCanary(t) ==
      /\ gate[t] = "PROMOTED" /\ status[t] = "CANARY_SOAK" /\ ~done[t]
 -    /\ Mark(t, "FAILED") /\ Settle(t)
 +    /\ Mark(t, "SKIPPED") /\ Settle(t)
-     /\ UNCHANGED <<canaryVars, waveVars>>
+     /\ halted' = TRUE
+     /\ UNCHANGED <<dispatchVars, canaryVars, wave, awaiting, releaseVars>>
  
- WaveSettled == \A t \in Targets : WaveOf[t] = wave => done[t]

@@ -315,13 +315,13 @@
       "module": "EdgeZeroTrustAndKillSwitch",
       "file": "formal/tla/EdgeZeroTrustAndKillSwitch.tla",
       "config": "formal/tla/EdgeZeroTrustAndKillSwitch.cfg",
-      "models": "The edge policy gate, idempotent command execution, the kill-switch phases and the offline audit buffer.",
-      "constants": "Targets = {t1, t2}",
+      "models": "The edge policy gate, idempotent command execution, the kill-switch phases, frozen-coordinate merges and the offline audit buffer.",
+      "constants": "Targets = {t1, t2}, RequireDualControlForBroadRollback = TRUE",
       "command": "mise run verify:formal",
       "run": {
-        "statesGenerated": 2352548,
-        "distinctStates": 510588,
-        "depth": 28
+        "statesGenerated": 16656036,
+        "distinctStates": 2496888,
+        "depth": 29
       },
       "properties": [
         {
@@ -349,11 +349,38 @@
         {
           "name": "BroadRollbackRequiresTwoDistinctValidApprovals",
           "kind": "invariant",
-          "meaning": "A rollback across more than one target needs two distinct operators with valid attestations.",
+          "meaning": "A rollback across more than one production target, or touching any `TIER0` target, needs two distinct operators with valid attestations covering every affected target.",
           "mutants": [
             {
               "name": "counts-attestations-not-operators",
               "counterexampleStates": 13
+            },
+            {
+              "name": "edge-accepts-per-edge-scope",
+              "counterexampleStates": 13
+            },
+            {
+              "name": "edge-classifies-per-command",
+              "counterexampleStates": 13
+            },
+            {
+              "name": "edge-trusts-command-class",
+              "counterexampleStates": 10
+            },
+            {
+              "name": "gate-ignores-tier0",
+              "counterexampleStates": 10
+            }
+          ]
+        },
+        {
+          "name": "ProductionRollbackRequiresTwoDistinctValidApprovals",
+          "kind": "invariant",
+          "meaning": "By default, any production rollback requires two distinct operators with valid attestations covering the target, even for a single non-`TIER0` workload.",
+          "mutants": [
+            {
+              "name": "edge-admits-unattested-single-production",
+              "counterexampleStates": 10
             }
           ]
         },
@@ -364,7 +391,7 @@
           "mutants": [
             {
               "name": "edge-skips-local-reinspection",
-              "counterexampleStates": 11
+              "counterexampleStates": 10
             }
           ]
         },
@@ -380,13 +407,24 @@
           ]
         },
         {
+          "name": "NoMergeOfFrozenCoordinate",
+          "kind": "invariant",
+          "meaning": "No campaign merge or redeploy lands for a package coordinate frozen after its pull request opened.",
+          "mutants": [
+            {
+              "name": "edge-skips-freeze-check",
+              "counterexampleStates": 7
+            }
+          ]
+        },
+        {
           "name": "OfflineAuditEventuallyFlushed",
           "kind": "temporal",
           "meaning": "Every pending audit record is eventually synced after the link reconnects.",
           "mutants": [
             {
               "name": "disconnect-drops-unsynced",
-              "counterexampleStates": 18
+              "counterexampleStates": 16
             }
           ]
         }
@@ -396,13 +434,13 @@
       "module": "CampaignWaveAndCanary",
       "file": "formal/tla/CampaignWaveAndCanary.tla",
       "config": "formal/tla/CampaignWaveAndCanary.cfg",
-      "models": "Topological campaign waves, canary soak, observability gating and halted-wave approvals.",
-      "constants": "UpstreamTargets = {lib}, DownstreamTargets = {api, web}, SoakTicks = 2",
+      "models": "Topological campaign waves, canary soak, observability, OOM and TLS handshake gating, pause and resume, kill-switch halts, halted-wave approvals, unrecorded deploys, applied rollout failures and pull request hand-off when a campaign closes.",
+      "constants": "UpstreamTargets = {lib}, DownstreamTargets = {api, web}, SoakTicks = 2, ZeroOOMKills = TRUE, TLSHandshakeGated = TRUE",
       "command": "mise run verify:formal",
       "run": {
-        "statesGenerated": 6504654,
-        "distinctStates": 470714,
-        "depth": 36
+        "statesGenerated": 129652793,
+        "distinctStates": 8257956,
+        "depth": 31
       },
       "properties": [
         {
@@ -423,11 +461,11 @@
           "mutants": [
             {
               "name": "stale-hold-signal-preresolves",
-              "counterexampleStates": 8
+              "counterexampleStates": 5
             },
             {
               "name": "trusts-control-plane-final-phase",
-              "counterexampleStates": 6
+              "counterexampleStates": 3
             }
           ]
         },
@@ -438,18 +476,18 @@
           "mutants": [
             {
               "name": "zero-oom-gate-skipped",
-              "counterexampleStates": 9
+              "counterexampleStates": 6
             }
           ]
         },
         {
-          "name": "TargetTransitionsAlwaysLegal",
+          "name": "NoAutoPromoteWithoutTLSHandshakeEvidence",
           "kind": "invariant",
-          "meaning": "Every target status change follows a legal execution edge.",
+          "meaning": "With the TLS handshake gate on, a canary is auto-promoted only with observability `OK`, never with failing handshakes.",
           "mutants": [
             {
-              "name": "partial-rollout-marked-skipped",
-              "counterexampleStates": 9
+              "name": "tls-gate-not-consulted",
+              "counterexampleStates": 5
             }
           ]
         },
@@ -460,7 +498,660 @@
           "mutants": [
             {
               "name": "early-approval-counts",
+              "counterexampleStates": 5
+            },
+            {
+              "name": "pause-only-approval-counts",
+              "counterexampleStates": 8
+            }
+          ]
+        },
+        {
+          "name": "ResumeNeverClearsHalt",
+          "kind": "invariant",
+          "meaning": "Resuming a paused campaign never clears a kill-switch halt; that still needs a wave approval.",
+          "mutants": [
+            {
+              "name": "resume-clears-halt",
+              "counterexampleStates": 5
+            }
+          ]
+        },
+        {
+          "name": "AppliedMutationNeverRedispatched",
+          "kind": "invariant",
+          "meaning": "A target whose deploy reached the canary gate is never sent back to a pre-deploy step and dispatched again.",
+          "mutants": [
+            {
+              "name": "unrecorded-deploy-retried",
+              "counterexampleStates": 2
+            }
+          ]
+        },
+        {
+          "name": "UnrecordedWaveNeedsApproval",
+          "kind": "invariant",
+          "meaning": "When an upstream deploy could not be recorded or finished with an unknown outcome, the next wave runs only after an explicit wave approval.",
+          "mutants": [
+            {
+              "name": "unrecorded-deploy-not-held",
+              "counterexampleStates": 7
+            },
+            {
+              "name": "unknown-outcome-not-held",
+              "counterexampleStates": 3
+            }
+          ]
+        },
+        {
+          "name": "ClosedCampaignLeavesNoOpenPullRequest",
+          "kind": "invariant",
+          "meaning": "A closed campaign leaves no target in `PR_OPENED` or `AUTO_MERGED`; each open pull request is handed off.",
+          "mutants": [
+            {
+              "name": "close-without-handoff",
+              "counterexampleStates": 8
+            }
+          ]
+        },
+        {
+          "name": "AppliedDeployNeverLeftUngated",
+          "kind": "invariant",
+          "meaning": "A deploy that applied a mutation before its rollout failed or finished with an unknown outcome is never left active without rollback or a wave hold.",
+          "mutants": [
+            {
+              "name": "failed-rollout-left-applied",
+              "counterexampleStates": 2
+            },
+            {
+              "name": "unknown-outcome-treated-as-untouched",
+              "counterexampleStates": 2
+            }
+          ]
+        },
+        {
+          "name": "TargetTransitionsAlwaysLegal",
+          "kind": "temporal",
+          "meaning": "Every target status change follows a legal execution edge.",
+          "mutants": [
+            {
+              "name": "partial-rollout-marked-skipped",
               "counterexampleStates": 6
+            }
+          ]
+        },
+        {
+          "name": "PauseHoldsInFlightTargets",
+          "kind": "temporal",
+          "meaning": "While a campaign is paused, no target moves into merge, canary soak or deploy.",
+          "mutants": [
+            {
+              "name": "paused-target-keeps-rolling-out",
+              "counterexampleStates": 7
+            }
+          ]
+        },
+        {
+          "name": "PausedWaveNeverAdvances",
+          "kind": "temporal",
+          "meaning": "While a campaign is paused, the current wave never advances, even when the awaited wave is approved.",
+          "mutants": [
+            {
+              "name": "approval-clears-pause",
+              "counterexampleStates": 6
+            }
+          ]
+        },
+        {
+          "name": "PauseClearedOnlyByResume",
+          "kind": "temporal",
+          "meaning": "Only an explicit resume clears a pause; no other step, such as a wave approval, releases it.",
+          "mutants": [
+            {
+              "name": "approval-releases-pause",
+              "counterexampleStates": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "CampaignRunControlAndApprovalSession",
+      "file": "formal/tla/CampaignRunControlAndApprovalSession.tla",
+      "config": "formal/tla/CampaignRunControlAndApprovalSession.cfg",
+      "models": "The campaign run-control loop and wave approval sessions: pause, resume, kill-switch halts, Tier-0 two-person approval quorums, session-bound attestation replay resistance and signal interleavings around status writes.",
+      "constants": "Operators = {alice, bob}, Tier0Waves = {2}",
+      "command": "mise run verify:formal",
+      "run": {
+        "statesGenerated": 17578,
+        "distinctStates": 2586,
+        "depth": 30
+      },
+      "properties": [
+        {
+          "name": "SessionSettlesOnce",
+          "kind": "invariant",
+          "meaning": "Once an approval session settles as approved, rejected or expired, closing it never changes that decision.",
+          "mutants": [
+            {
+              "name": "close-settles-a-decided-session",
+              "counterexampleStates": 10
+            }
+          ]
+        },
+        {
+          "name": "ApprovalCountsOnlyOnTheWavesOpenSession",
+          "kind": "invariant",
+          "meaning": "An operator approval only counts toward the current wave's open session and never reuses a previous gate's session.",
+          "mutants": [
+            {
+              "name": "previous-gate-session-reused",
+              "counterexampleStates": 11
+            }
+          ]
+        },
+        {
+          "name": "Tier0GateReleasedOnlyByQuorum",
+          "kind": "invariant",
+          "meaning": "A Tier-0 wave gate opens only after two distinct operators approve an open session, never before the session opens or on a single approval.",
+          "mutants": [
+            {
+              "name": "approval-without-open-session-accepted",
+              "counterexampleStates": 11
+            },
+            {
+              "name": "quorum-of-one",
+              "counterexampleStates": 9
+            },
+            {
+              "name": "session-opened-after-status-write",
+              "counterexampleStates": 8
+            }
+          ]
+        },
+        {
+          "name": "DualControlSessionApprovedOnlyByTokensMintedForIt",
+          "kind": "invariant",
+          "meaning": "An approval session reaches quorum only from operator attestations signed for that exact session and its active hold reasons, never from tokens replayed across sessions.",
+          "mutants": [
+            {
+              "name": "attestation-scope-omits-session",
+              "counterexampleStates": 14
+            }
+          ]
+        },
+        {
+          "name": "ApprovalNeverClearsPause",
+          "kind": "invariant",
+          "meaning": "A wave approval never clears an operator pause.",
+          "mutants": [
+            {
+              "name": "approval-drops-operator-pause",
+              "counterexampleStates": 9
+            }
+          ]
+        },
+        {
+          "name": "ResumeNeverClearsHalt",
+          "kind": "invariant",
+          "meaning": "Resuming a paused campaign never clears a kill-switch halt.",
+          "mutants": [
+            {
+              "name": "resume-drops-kill-switch-halt",
+              "counterexampleStates": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "BillingWebhookAndReconcile",
+      "file": "formal/tla/BillingWebhookAndReconcile.tla",
+      "config": "formal/tla/BillingWebhookAndReconcile.cfg",
+      "models": "Subscription webhooks, periodic billing reconciliation, Team price additions and removals, past-due grace windows and manual entitlement overrides under out-of-order delivery and concurrent updates.",
+      "constants": "Subs = {s1, s2, addon}, TeamSubs = {s1, s2}, MaxProviderSteps = 4, MaxTime = 6, GraceTicks = 2",
+      "command": "mise run verify:formal",
+      "run": {
+        "statesGenerated": 2529986,
+        "distinctStates": 482123,
+        "depth": 16
+      },
+      "properties": [
+        {
+          "name": "LastEventTimeMonotone",
+          "kind": "invariant",
+          "meaning": "The stored billing event timestamp never moves backwards when an older webhook or reconcile arrives late.",
+          "mutants": [
+            {
+              "name": "out-of-order-event-applied",
+              "counterexampleStates": 5
+            }
+          ]
+        },
+        {
+          "name": "GraceClockFixedPerEpisode",
+          "kind": "invariant",
+          "meaning": "A past-due grace period stays anchored to the first failure in that episode and never resets on repeated polls.",
+          "mutants": [
+            {
+              "name": "grace-window-restarts-per-observation",
+              "counterexampleStates": 8
+            }
+          ]
+        },
+        {
+          "name": "NeverEntitledAfterProviderCancelUnlessLaterActive",
+          "kind": "invariant",
+          "meaning": "A cancelled subscription never regains paid entitlement from a stale reconcile snapshot captured before cancellation.",
+          "mutants": [
+            {
+              "name": "reconcile-stamps-post-lock-now",
+              "counterexampleStates": 7
+            }
+          ]
+        },
+        {
+          "name": "EntitledOnlyByTheTeamPrice",
+          "kind": "invariant",
+          "meaning": "An organization holds a Team plan entitlement only when the newest applied provider fact for its bound subscription carries the configured Team price item.",
+          "mutants": [
+            {
+              "name": "bound-price-removal-ignored",
+              "counterexampleStates": 5
+            },
+            {
+              "name": "foreign-price-entitles",
+              "counterexampleStates": 3
+            },
+            {
+              "name": "free-bound-removal-unrecorded",
+              "counterexampleStates": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "OIDCKeyringRotation",
+      "file": "formal/tla/OIDCKeyringRotation.tla",
+      "config": "formal/tla/OIDCKeyringRotation.cfg",
+      "models": "Multi-replica OIDC signing keyring rotation, minimum JWKS publication windows for scheduled promotion, emergency standby promotion and retirement, durable revocation intents across replica restarts, and emergency key revocation.",
+      "constants": "Replicas = {r1, r2}, Keys = {k1, k2}, BootstrapKey = k1, MinPendingPublication = 2, MinStandbyPublication = 1, MinRetiringPublication = 2, MaxTime = 5, MaxRevocations = 1, MaxHandoffs = 1, MaxRestarts = 1",
+      "command": "mise run verify:formal",
+      "run": {
+        "statesGenerated": 4652470,
+        "distinctStates": 610746,
+        "depth": 25
+      },
+      "properties": [
+        {
+          "name": "AtMostOneActive",
+          "kind": "invariant",
+          "meaning": "At most one signing key is active in the keyring at any moment across replicas.",
+          "mutants": [
+            {
+              "name": "single-active-index-dropped",
+              "counterexampleStates": 9
+            }
+          ]
+        },
+        {
+          "name": "SignsOnlyWithPublishedActive",
+          "kind": "invariant",
+          "meaning": "Replicas only sign tokens with an active key that has been published on JWKS for the full minimum pending window on scheduled promotion or the minimum standby publication window on emergency revocation.",
+          "mutants": [
+            {
+              "name": "promote-skips-publication-age",
+              "counterexampleStates": 4
+            },
+            {
+              "name": "revoke-promotes-unaged-standby",
+              "counterexampleStates": 4
+            }
+          ]
+        },
+        {
+          "name": "RevokedKeyNeverSignsOrRepublishes",
+          "kind": "invariant",
+          "meaning": "Once a key is revoked, no replica signs with it or republishes it on JWKS.",
+          "mutants": [
+            {
+              "name": "sync-drops-unpersisted-revocation",
+              "counterexampleStates": 3
+            },
+            {
+              "name": "restart-forgets-unpersisted-revocation",
+              "counterexampleStates": 3
+            }
+          ]
+        },
+        {
+          "name": "RetiringKeyPublishedForMinimumWindow",
+          "kind": "invariant",
+          "meaning": "A retiring key remains published on JWKS for the full minimum retiring window unless explicitly revoked.",
+          "mutants": [
+            {
+              "name": "retire-skips-window",
+              "counterexampleStates": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "IntelBundleAndCutover",
+      "file": "formal/tla/IntelBundleAndCutover.tla",
+      "config": "formal/tla/IntelBundleAndCutover.cfg",
+      "models": "The signed intelligence bundle chain on an edge cache: online sync, air-gap imports, X-Ray replays, restarts, the post-quantum cutover ratchet, canary evidence and single-use verdict overrides, against an attacker holding the classical brain key.",
+      "constants": "MaxSeq = 4, OverrideIds = {1}",
+      "command": "mise run verify:formal",
+      "run": {
+        "statesGenerated": 218644,
+        "distinctStates": 7608,
+        "depth": 7
+      },
+      "properties": [
+        {
+          "name": "NoForkAccepted",
+          "kind": "invariant",
+          "meaning": "Once the edge holds a bundle at a sequence, it never holds a different bundle there.",
+          "mutants": [
+            {
+              "name": "held-sequence-upserted",
+              "counterexampleStates": 6
+            }
+          ]
+        },
+        {
+          "name": "HeadNeverRegresses",
+          "kind": "invariant",
+          "meaning": "The edge's bundle head never moves backwards, whatever order bundles, imports and replays arrive in.",
+          "mutants": [
+            {
+              "name": "replayed-held-bundle-rewinds-head",
+              "counterexampleStates": 6
+            }
+          ]
+        },
+        {
+          "name": "CutoverNeverReverts",
+          "kind": "invariant",
+          "meaning": "Once the edge records the post-quantum cutover sequence, it never forgets or changes it, including across restarts.",
+          "mutants": [
+            {
+              "name": "restart-derives-cutover-from-head",
+              "counterexampleStates": 5
+            }
+          ]
+        },
+        {
+          "name": "NoClassicalAcceptedAtOrAfterCutover",
+          "kind": "invariant",
+          "meaning": "Every bundle the edge holds at or after its recorded cutover sequence is hybrid signed.",
+          "mutants": [
+            {
+              "name": "signature-check-ignores-ratchet",
+              "counterexampleStates": 4
+            }
+          ]
+        },
+        {
+          "name": "CanaryEvidenceSticky",
+          "kind": "invariant",
+          "meaning": "Canary exfiltration evidence stays on the verdict until a fresh signed operator override clears it.",
+          "mutants": [
+            {
+              "name": "automated-record-overwrites-canary",
+              "counterexampleStates": 5
+            }
+          ]
+        },
+        {
+          "name": "OverrideAppliedAtMostOnce",
+          "kind": "invariant",
+          "meaning": "Each signed verdict override changes an edge's verdict at most once, so a replayed override cannot lower a verdict again.",
+          "mutants": [
+            {
+              "name": "consumed-overrides-not-checked",
+              "counterexampleStates": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "EdgeSyncStreams",
+      "file": "formal/tla/EdgeSyncStreams.tla",
+      "config": "formal/tla/EdgeSyncStreams.cfg",
+      "models": "Per-ecosystem edge namespace block streams with brain-signed replay floors, detector cursors, ecosystem additions and air-gap imports, and the offline audit buffer with batched flushes, acknowledgements, expiry, dropped messages, reconnects and edge restarts.",
+      "constants": "MaxBatch = 2, Colliding = {2}, MaxEntry = 2, MaxFlush = 2, Ecosystems = {e1, e2}, InitiallySubscribed = {e1}",
+      "command": "mise run verify:formal",
+      "run": {
+        "statesGenerated": 5093991,
+        "distinctStates": 619226,
+        "depth": 31
+      },
+      "properties": [
+        {
+          "name": "BlockPersistedBeforeDetectorAdvance",
+          "kind": "invariant",
+          "meaning": "Every block alert the namespace detector has consumed is already persisted on the edge.",
+          "mutants": [
+            {
+              "name": "fresh-alerts-left-to-the-detector",
+              "counterexampleStates": 6
+            }
+          ]
+        },
+        {
+          "name": "CursorNeverRegresses",
+          "kind": "invariant",
+          "meaning": "The namespace sync cursor never moves backwards, even when the control plane sends a lower floor.",
+          "mutants": [
+            {
+              "name": "cursor-prefers-floor-skip",
+              "counterexampleStates": 7
+            }
+          ]
+        },
+        {
+          "name": "PersistedCursorBackedBySignedBatch",
+          "kind": "invariant",
+          "meaning": "The persisted namespace sync cursor never advances past the highest verified signed batch sequence, even when a replay floor arrives ahead of any signed batch.",
+          "mutants": [
+            {
+              "name": "unsigned-floor-persisted-on-receipt",
+              "counterexampleStates": 4
+            }
+          ]
+        },
+        {
+          "name": "FloorSkipsBackedByBrainEviction",
+          "kind": "invariant",
+          "meaning": "Every recorded replay floor skip ends at or below the highest batch of its ecosystem that osty-brain actually evicted, so an unsigned or cross-ecosystem floor never skips a retained batch.",
+          "mutants": [
+            {
+              "name": "cross-ecosystem-floor-accepted",
+              "counterexampleStates": 6
+            },
+            {
+              "name": "unsigned-floor-accepted",
+              "counterexampleStates": 5
+            }
+          ]
+        },
+        {
+          "name": "AckOnlyMarksInFlightEntries",
+          "kind": "invariant",
+          "meaning": "An audit acknowledgement only marks entries the edge has actually sent as synced.",
+          "mutants": [
+            {
+              "name": "ack-marks-every-pending-entry",
+              "counterexampleStates": 6
+            }
+          ]
+        },
+        {
+          "name": "DeliveredEntriesNeverDropped",
+          "kind": "invariant",
+          "meaning": "An audit entry leaves the edge buffer only after the control plane has ingested it.",
+          "mutants": [
+            {
+              "name": "release-keeps-sequences-in-flight",
+              "counterexampleStates": 5
+            }
+          ]
+        },
+        {
+          "name": "NoSilentGap",
+          "kind": "invariant",
+          "meaning": "For every subscribed ecosystem, every batch sequence at or below the cursor is either persisted on the edge or covered by a ledgered replay floor skip.",
+          "mutants": [
+            {
+              "name": "cursor-is-global-max",
+              "counterexampleStates": 4
+            },
+            {
+              "name": "offline-import-skips-continuity",
+              "counterexampleStates": 4
+            }
+          ]
+        },
+        {
+          "name": "CollisionsBelowCursorBlockedOrLedgered",
+          "kind": "invariant",
+          "meaning": "Once primed and idle, every colliding public batch at or below a subscribed ecosystem's cursor is either blocked in the edge cache or covered by a ledgered replay floor skip.",
+          "mutants": [
+            {
+              "name": "offline-import-drops-alerts",
+              "counterexampleStates": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "OfflineAuditSync",
+      "file": "formal/tla/OfflineAuditSync.tla",
+      "config": "formal/tla/OfflineAuditSync.cfg",
+      "models": "The edge offline audit buffer flushing over a reconnecting link with a welcome handshake, transient failures, mutable signing identity state, and retryable and permanent rejections from the control plane.",
+      "constants": "Entries = {e1, e2}, MaxTransientFailures = 2, MaxDeactivations = 1",
+      "command": "mise run verify:formal",
+      "run": {
+        "statesGenerated": 12932,
+        "distinctStates": 3711,
+        "depth": 24
+      },
+      "properties": [
+        {
+          "name": "SyncedEntriesAreLedgered",
+          "kind": "invariant",
+          "meaning": "An audit entry is marked `SYNCED` only after the control plane appended it to the Evidence Ledger.",
+          "mutants": [
+            {
+              "name": "retryable-ack-marks-synced",
+              "counterexampleStates": 8
+            }
+          ]
+        },
+        {
+          "name": "RejectedOnlyOnPermanentVerdict",
+          "kind": "invariant",
+          "meaning": "An audit entry is settled as `REJECTED` only on a permanent rejection, and a rejected entry is never in the ledger.",
+          "mutants": [
+            {
+              "name": "unspecified-class-rejects",
+              "counterexampleStates": 8
+            },
+            {
+              "name": "inactive-identity-rejects-permanently",
+              "counterexampleStates": 9
+            }
+          ]
+        },
+        {
+          "name": "AuditTransitionsLegal",
+          "kind": "temporal",
+          "meaning": "Every audit entry moves only `NONE` to `PENDING` to `SYNCED` or `REJECTED`; a settled entry is never requeued.",
+          "mutants": [
+            {
+              "name": "reconnect-requeues-rejected",
+              "counterexampleStates": 9
+            }
+          ]
+        },
+        {
+          "name": "OfflineAuditEventuallySettled",
+          "kind": "temporal",
+          "meaning": "Every pending audit entry is eventually settled as `SYNCED` or `REJECTED`.",
+          "mutants": [
+            {
+              "name": "permanent-rejection-stays-pending",
+              "counterexampleStates": 15
+            },
+            {
+              "name": "retryable-rejection-stays-in-flight",
+              "counterexampleStates": 11
+            }
+          ]
+        },
+        {
+          "name": "ValidEntriesEventuallySynced",
+          "kind": "temporal",
+          "meaning": "Every intrinsically valid offline audit entry eventually reaches `SYNCED` in the Evidence Ledger, even across temporary signing-identity deactivations and re-enrollments.",
+          "mutants": [
+            {
+              "name": "reenrollment-leaves-identity-inactive",
+              "counterexampleStates": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "module": "EdgeMergeLineageAndWorkloadBinding",
+      "file": "formal/tla/EdgeMergeLineageAndWorkloadBinding.tla",
+      "config": "formal/tla/EdgeMergeLineageAndWorkloadBinding.cfg",
+      "models": "Edge pull-request auto-merge allow-listing, monotonic agentic commit lineage across derived pin branches, foreign pushes and pull requests, and local workload-to-repository ownership binding for redeploys and canary evaluations.",
+      "constants": "EdgeBranches = {b1, b2, b3}, ForeignBranches = {f1}",
+      "command": "mise run verify:formal",
+      "run": {
+        "statesGenerated": 818217,
+        "distinctStates": 109744,
+        "depth": 17
+      },
+      "properties": [
+        {
+          "name": "MergedImpliesDeterministicLineage",
+          "kind": "invariant",
+          "meaning": "Every pull request the edge auto-merges was opened by the edge on an unmoved branch whose full lineage is deterministic, never agent-authored or foreign.",
+          "mutants": [
+            {
+              "name": "pins-drop-base-lineage",
+              "counterexampleStates": 5
+            },
+            {
+              "name": "foreign-pull-request-merged",
+              "counterexampleStates": 3
+            },
+            {
+              "name": "moved-head-merged",
+              "counterexampleStates": 5
+            }
+          ]
+        },
+        {
+          "name": "DeployedWorkloadTierEqualsEvaluatedTier",
+          "kind": "invariant",
+          "meaning": "Every redeploy and canary evaluation runs under the policy tier of the repository that locally owns the target workload, never a different repository claimed by the control plane.",
+          "mutants": [
+            {
+              "name": "redeploy-tier-from-claimed-repository",
+              "counterexampleStates": 2
+            },
+            {
+              "name": "canary-tier-from-claimed-repository",
+              "counterexampleStates": 2
             }
           ]
         }
@@ -470,17 +1161,18 @@
   "totals": {
     "scenarios": 15,
     "tests": 16,
-    "formalModels": 2,
-    "formalProperties": 11,
-    "mutants": 12
+    "formalModels": 9,
+    "formalProperties": 57,
+    "mutants": 78
   },
   "lastRun": {
     "date": "2026-11-29",
+    "formalDate": "2026-12-03",
     "scenariosPassed": 15,
     "testsPassed": 16,
     "testsFailed": 0,
-    "formalModelsChecked": 2,
-    "mutantsKilled": 12,
+    "formalModelsChecked": 9,
+    "mutantsKilled": 78,
     "toolchain": "go test -tags adversarial against Docker Compose Postgres 17, MinIO and Temporal; TLC from tla2tools.jar v1.7.4"
   }
 }

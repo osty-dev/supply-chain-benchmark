@@ -1,0 +1,11 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -148,7 +148,7 @@
+ DeployOutcomeUnknown(t) ==
+     /\ Active(t) /\ status[t] \in RolloutSources /\ ~paused
+     /\ applied' = [applied EXCEPT ![t] = "UNKNOWN"]
+-    /\ upstreamUnrecorded' = (upstreamUnrecorded \/ WaveOf[t] < MaxWave)
++    /\ upstreamUnrecorded' = upstreamUnrecorded
+     /\ Mark(t, "FAILED") /\ Settle(t)
+     /\ halted' = TRUE
+     /\ UNCHANGED <<canaryVars, wave, awaiting, releaseVars>>

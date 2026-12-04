@@ -1,0 +1,12 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -150,8 +150,7 @@
+     /\ applied' = [applied EXCEPT ![t] = "UNKNOWN"]
+     /\ upstreamUnrecorded' = (upstreamUnrecorded \/ WaveOf[t] < MaxWave)
+     /\ Mark(t, "FAILED") /\ Settle(t)
+-    /\ halted' = TRUE
+-    /\ UNCHANGED <<canaryVars, wave, awaiting, releaseVars>>
++    /\ UNCHANGED <<canaryVars, wave, awaiting, halted, releaseVars>>
+ 
+ SoakTick(t) ==
+     /\ gate[t] = "SOAKING" /\ soak[t] < SoakTicks

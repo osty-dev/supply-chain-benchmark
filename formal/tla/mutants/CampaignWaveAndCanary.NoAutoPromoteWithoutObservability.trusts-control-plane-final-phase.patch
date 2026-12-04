@@ -1,6 +1,6 @@
 --- a/CampaignWaveAndCanary.tla
 +++ b/CampaignWaveAndCanary.tla
-@@ -112,7 +112,7 @@
+@@ -163,7 +163,7 @@
      /\ oom' = [oom EXCEPT ![t] = TRUE]
      /\ UNCHANGED <<targetVars, gate, obs, soak, promotion, holdSignal, liveSignal, waveVars>>
  

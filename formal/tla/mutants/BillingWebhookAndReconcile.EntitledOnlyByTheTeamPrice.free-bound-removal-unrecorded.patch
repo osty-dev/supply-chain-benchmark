@@ -1,0 +1,11 @@
+--- a/BillingWebhookAndReconcile.tla
++++ b/BillingWebhookAndReconcile.tla
+@@ -72,7 +72,7 @@
+ 
+ Fresh(occurred) == last = 0 \/ occurred > last
+ 
+-AffectsTeamPlan(s, st, tp) == ~TeamPriceRemoved(st, tp) \/ bound = s
++AffectsTeamPlan(s, st, tp) == ~TeamPriceRemoved(st, tp) \/ (bound = s /\ state # "FREE")
+ 
+ Applies(s, st, tp, occurred) ==
+     /\ BoundTo(s, st)

@@ -1,0 +1,11 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -194,7 +194,7 @@
+     /\ b \notin stored
+     /\ ContinuesChain(e, b)
+     /\ stored' = stored \cup {b}
+-    /\ blocks' = IF e \in subscribed THEN blocks \cup ({b} \cap Colliding) ELSE blocks
++    /\ blocks' = blocks
+     /\ TrackCursor(e, stored \cup {b}, skips)
+     /\ Verified(b)
+     /\ UNCHANGED <<brainVars, skips, ledgered, subscribed, nsVolatile, auditDurable, auditVolatile, sentEver>>

@@ -1,0 +1,12 @@
+--- a/EdgeMergeLineageAndWorkloadBinding.tla
++++ b/EdgeMergeLineageAndWorkloadBinding.tla
+@@ -103,8 +103,7 @@
+     /\ UNCHANGED <<branchVars, prVars, evaluated>>
+ 
+ EvaluateCanary(w, r) ==
+-    /\ Owner[w] = r
+-    /\ evaluated' = evaluated \cup {<<w, BoundTier(w)>>}
++    /\ evaluated' = evaluated \cup {<<w, RepoTier[r]>>}
+     /\ UNCHANGED <<branchVars, prVars, deployed>>
+ 
+ Next ==

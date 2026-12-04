@@ -1,0 +1,11 @@
+--- a/CampaignRunControlAndApprovalSession.tla
++++ b/CampaignRunControlAndApprovalSession.tla
+@@ -29,7 +29,7 @@
+ historyVars == <<left, counted, countedTokens, settles, pauseClearedBy, haltClearedBy>>
+ vars == <<controlVars, sessionVars, signed, everAwaited, historyVars>>
+ 
+-Scope(s) == [wave |-> sessionWave[s], ordinal |-> s, holds |-> sessionReasons[s]]
++Scope(s) == [wave |-> sessionWave[s], ordinal |-> 0, holds |-> {}]
+ Token(op, s) == [op |-> op, minted |-> s, scope |-> Scope(s)]
+ Tokens == [op : Operators, minted : Sids, scope : [wave : {0} \cup GateWaves, ordinal : {0} \cup Sids, holds : SUBSET HoldReasons]]
+ 

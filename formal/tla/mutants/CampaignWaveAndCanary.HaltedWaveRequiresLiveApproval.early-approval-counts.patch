@@ -1,16 +1,11 @@
 --- a/CampaignWaveAndCanary.tla
 +++ b/CampaignWaveAndCanary.tla
-@@ -185,10 +185,10 @@
-     /\ UNCHANGED <<targetVars, canaryVars, approved, liveApproved, resumed>>
+@@ -247,7 +247,7 @@
+ ApprovalAccepted(w) == awaiting = w /\ halted
  
  ApproveWave(w) ==
+-    /\ approved' = IF ApprovalAccepted(w) THEN approved \cup {w} ELSE approved
 +    /\ approved' = approved \cup {w}
-     /\ IF awaiting = w
--       THEN /\ approved' = approved \cup {w}
--            /\ liveApproved' = liveApproved \cup {w}
--       ELSE UNCHANGED <<approved, liveApproved>>
-+       THEN liveApproved' = liveApproved \cup {w}
-+       ELSE UNCHANGED liveApproved
-     /\ UNCHANGED <<targetVars, canaryVars, wave, awaiting, halted, resumed>>
+     /\ haltApproved' = IF w \in approved' \ approved /\ halted THEN haltApproved \cup {w} ELSE haltApproved
+     /\ UNCHANGED <<targetVars, canaryVars, wave, awaiting, halted, resumed, paused, haltedAwait, closed>>
  
- ResumeWave ==

@@ -1,0 +1,11 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -152,7 +152,7 @@
+            alerts == IF fresh THEN {b} \cap Colliding ELSE {b} \cap detAlerts
+        IN /\ persists => ContinuesChain(e, b)
+           /\ stored' = IF persists THEN stored \cup {b} ELSE stored
+-          /\ blocks' = blocks \cup alerts
++          /\ blocks' = IF fresh THEN blocks ELSE blocks \cup alerts
+           /\ TrackCursor(e, stored', skips)
+           /\ Verified(b)
+           /\ IF fresh

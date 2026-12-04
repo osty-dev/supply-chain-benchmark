@@ -1,0 +1,23 @@
+--- a/CampaignRunControlAndApprovalSession.tla
++++ b/CampaignRunControlAndApprovalSession.tla
+@@ -127,9 +127,8 @@
+     /\ RecordAwaiting
+ 
+ OpenSession ==
+-    /\ \/ pc = "entered" /\ pc' = "armed"
+-       \/ pc = "waiting" /\ AwaitsApprovalFor(wave) /\ ~SessionOpen /\ pc' = pc
+-    /\ Arm
++    /\ \/ pc = "entered" /\ pc' = "armed" /\ UNCHANGED sessionVars
++       \/ pc = "waiting" /\ AwaitsApprovalFor(wave) /\ ~SessionOpen /\ pc' = pc /\ Arm
+     /\ UNCHANGED <<wave, reasons, haltSeen, signed, historyVars>>
+     /\ RecordAwaiting
+ 
+@@ -143,7 +142,7 @@
+     /\ UNCHANGED <<wave, reasons, haltSeen, sessionVars, signed, historyVars>>
+     /\ RecordAwaiting
+ 
+-ApprovalRefused(w) == ~AwaitsApprovalFor(w) \/ ~SessionOpen
++ApprovalRefused(w) == ~AwaitsApprovalFor(w) \/ (waveApproval # 0 /\ ~SessionOpen)
+ 
+ SingleApproval(w) ==
+     /\ IF SessionOpen THEN Settle(waveApproval, "APPROVED") ELSE UNCHANGED <<session, settles>>

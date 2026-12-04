@@ -1,0 +1,11 @@
+--- a/IntelBundleAndCutover.tla
++++ b/IntelBundleAndCutover.tla
+@@ -42,7 +42,7 @@
+ 
+ RecordOK(e, r) ==
+     CASE r.kind = "auto" -> r.sev >= e.row.sev
+-      [] r.kind = "override" -> r.ovr \notin e.consumed \/ e.row.ovr = r.ovr
++      [] r.kind = "override" -> TRUE
+       [] OTHER -> TRUE
+ 
+ ApplyRecord(e, r) ==

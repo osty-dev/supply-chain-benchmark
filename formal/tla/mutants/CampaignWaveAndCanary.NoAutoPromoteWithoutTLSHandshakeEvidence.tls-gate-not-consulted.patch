@@ -1,0 +1,14 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -175,9 +175,9 @@
+ 
+ OOMGateTrips(t) == ZeroOOMKills /\ ObservableOOM(t)
+ 
+-TLSGateTrips(t) == TLSHandshakeGated /\ obs[t] = "TLS_FAILING"
++TLSGateTrips(t) == FALSE
+ 
+-HealthyTraffic(t) == obs[t] = "OK" \/ (obs[t] = "TLS_FAILING" /\ ~TLSHandshakeGated)
++HealthyTraffic(t) == obs[t] \in {"OK", "TLS_FAILING"}
+ 
+ Observe(t, regression, claimedFinal) ==
+     /\ gate[t] = "SOAKING"

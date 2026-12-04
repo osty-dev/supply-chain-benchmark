@@ -1,0 +1,10 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -77,7 +77,6 @@
+         production == {t \in cumulative : CumulativeClass(t, scope, labels) # "NONPROD"}
+     IN \/ \E t \in cumulative : CumulativeClass(t, scope, labels) = "TIER0"
+        \/ Cardinality(production) > 1
+-       \/ Cardinality(production) = 1 /\ ~allowSingle
+ ApprovalScope(scope) == scope \cup {t \in storedRollbacks : StoredClass(t) # "NONPROD"}
+ 
+ PolicyAllows(key, compliant, scope, labels) ==

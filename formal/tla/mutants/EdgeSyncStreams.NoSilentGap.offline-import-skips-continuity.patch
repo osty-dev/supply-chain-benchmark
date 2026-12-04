@@ -1,0 +1,10 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -192,7 +192,6 @@
+ OfflineImport(e, b) ==
+     /\ b \in Published(e)
+     /\ b \notin stored
+-    /\ ContinuesChain(e, b)
+     /\ stored' = stored \cup {b}
+     /\ blocks' = IF e \in subscribed THEN blocks \cup ({b} \cap Colliding) ELSE blocks
+     /\ TrackCursor(e, stored \cup {b}, skips)

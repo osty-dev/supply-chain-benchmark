@@ -1,11 +1,11 @@
 --- a/EdgeZeroTrustAndKillSwitch.tla
 +++ b/EdgeZeroTrustAndKillSwitch.tla
-@@ -146,7 +146,7 @@
-     /\ UNCHANGED <<verdictVars, killVars, executions, rolledBack, link, audit>>
+@@ -225,7 +225,7 @@
+     /\ UNCHANGED <<verdictVars, killVars, executions, rolledBack, link, audit, campaignVars>>
  
  RolledBackBy(key) ==
--    IF key = "rollback" THEN {t \in commandScope[key] : safety[t] = "SAFE_STATELESS"} ELSE {}
-+    IF key = "rollback" THEN commandScope[key] ELSE {}
+-    IF key \in RollbackKeys THEN {t \in commandScope[key] : safety[t] = "SAFE_STATELESS"} ELSE {}
++    IF key \in RollbackKeys THEN commandScope[key] ELSE {}
  
  Execute(key) ==
      /\ idem[key] = "IN_PROGRESS" /\ executions[key] < claims[key]

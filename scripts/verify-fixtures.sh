@@ -4,6 +4,9 @@ set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly root
 readonly fixtures="$root/fixtures"
+readonly expected_scenarios=15
+readonly expected_models=9
+readonly expected_mutants=78
 
 fail() {
 	printf 'FAIL %s\n' "$*" >&2
@@ -40,7 +43,7 @@ sys.exit(0 if report["total"] == 2 and report["quarantined"] == 2 and report["bl
 PY
 pass "osty verify fails closed on fixtures/package-lock.json with no signed verdicts (exit 1, quarantined=2)"
 
-python3 - "$root" <<'PY' || fail "dataset.json does not match the formal/tla tree or the published counts"
+python3 - "$root" "$expected_scenarios" "$expected_models" "$expected_mutants" <<'PY' || fail "dataset.json does not match the formal/tla tree or the published counts"
 import json
 import pathlib
 import sys
@@ -50,8 +53,9 @@ dataset = json.loads((root / "dataset.json").read_text(encoding="utf-8"))
 scenarios = dataset["scenarios"]
 ids = [scenario["id"] for scenario in scenarios]
 problems = []
-if ids != [f"a{number:02d}" for number in range(1, 16)]:
-    problems.append(f"scenario ids are {ids}, expected a01 to a15")
+expected = {"scenarios": int(sys.argv[2]), "formalModels": int(sys.argv[3]), "mutants": int(sys.argv[4])}
+if ids != [f"a{number:02d}" for number in range(1, expected["scenarios"] + 1)]:
+    problems.append(f"scenario ids are {ids}, expected a01 to a{expected['scenarios']:02d}")
 for scenario in scenarios:
     for key in ("title", "attackClass", "pillar", "component", "invariant", "attack", "sourceFile", "command"):
         if not isinstance(scenario.get(key), str) or not scenario[key]:
@@ -61,7 +65,6 @@ for scenario in scenarios:
 models = dataset["formalModels"]
 mutants = [(model["module"], prop["name"], mutant["name"]) for model in models for prop in model["properties"] for mutant in prop["mutants"]]
 totals = dataset["totals"]
-expected = {"scenarios": 15, "formalModels": 2, "mutants": 12}
 actual = {"scenarios": len(scenarios), "formalModels": len(models), "mutants": len(mutants)}
 if actual != expected:
     problems.append(f"counted {actual}, expected {expected}")
@@ -85,7 +88,7 @@ for problem in problems:
     print(f"  {problem}", file=sys.stderr)
 sys.exit(1 if problems else 0)
 PY
-pass "dataset.json has 15 adversarial scenarios, 2 TLA+ models and 12 mutants that match formal/tla"
+pass "dataset.json has $expected_scenarios adversarial scenarios, $expected_models TLA+ models and $expected_mutants mutants that match formal/tla"
 
 python3 - "$fixtures/trivy-debian-backport.json" <<'PY' || fail "trivy-debian-backport.json is not the expected Debian backport sample"
 import json

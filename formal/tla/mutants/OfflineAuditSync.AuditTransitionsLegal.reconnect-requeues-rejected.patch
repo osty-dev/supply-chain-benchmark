@@ -1,0 +1,12 @@
+--- a/OfflineAuditSync.tla
++++ b/OfflineAuditSync.tla
+@@ -70,7 +70,8 @@
+     /\ inFlight' = {}
+     /\ requests' = {}
+     /\ acks' = [e \in Entries |-> "NONE"]
+-    /\ UNCHANGED <<audit, intrinsicallyInvalid, identityVars, transientFailures, ledger>>
++    /\ audit' = [e \in Entries |-> IF audit[e] = "REJECTED" THEN "PENDING" ELSE audit[e]]
++    /\ UNCHANGED <<intrinsicallyInvalid, identityVars, transientFailures, ledger>>
+ 
+ Flush(e) ==
+     /\ link = "CONNECTED"

@@ -1,11 +1,20 @@
 --- a/EdgeZeroTrustAndKillSwitch.tla
 +++ b/EdgeZeroTrustAndKillSwitch.tla
-@@ -45,7 +45,7 @@
+@@ -53,7 +53,7 @@
  Max(a, b) == IF a >= b THEN a ELSE b
  
- VerifiedAttestations == {x \in attestations : x.valid}
--PolicyDualControlSatisfied == Cardinality({a.op : a \in VerifiedAttestations}) >= 2
-+PolicyDualControlSatisfied == Cardinality(VerifiedAttestations) >= 2
+ VerifiedAttestations(S) == {x \in attestations : x.valid /\ S \subseteq x.scope}
+-PolicyDualControlSatisfied(S) == Cardinality({a.op : a \in VerifiedAttestations(S)}) >= 2
++PolicyDualControlSatisfied(S) == Cardinality(VerifiedAttestations(S)) >= 2
  RollbackPlan == {t \in Targets : plan[t] = "ROLLBACK"}
  ContainPlan == {t \in Targets : plan[t] = "CONTAIN"}
- BroadRollback == Cardinality(RollbackPlan) > 1
+ 
+@@ -285,7 +285,7 @@
+ StoredClassesStillRead == [t \in storedRollbacks |-> StoredClass(t)]
+ ApproversStillRead == [S \in SUBSET Targets |-> {a.op : a \in {x \in attestations : x.valid /\ S \subseteq x.scope}}]
+ FingerprintOnlyStateStillRead ==
+-    <<verdict, VerdictHistoryStillRead, phase, safety, class, plan, ApproversStillRead, InventoryStillRead, allowSingle,
++    <<verdict, VerdictHistoryStillRead, phase, safety, class, plan, attestations, InventoryStillRead, allowSingle,
+       [k \in Keys |-> KeyStillRead(k)], rolledBack, StoredClassesStillRead, link, PullRequestStillLandable, landedFrozen>>
+ 
+ Next ==

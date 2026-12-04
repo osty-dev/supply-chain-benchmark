@@ -1,0 +1,11 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -201,7 +201,7 @@
+ 
+ Release(f) ==
+     /\ inFlight' = [inFlight EXCEPT ![f] = {}]
+-    /\ inFlightSeqs' = [e \in Entries |-> IF inFlightSeqs[e] = f THEN 0 ELSE inFlightSeqs[e]]
++    /\ inFlightSeqs' = inFlightSeqs
+ 
+ Append ==
+     /\ appended < MaxEntry

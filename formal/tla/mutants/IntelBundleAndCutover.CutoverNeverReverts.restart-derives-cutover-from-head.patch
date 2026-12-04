@@ -1,0 +1,12 @@
+--- a/IntelBundleAndCutover.tla
++++ b/IntelBundleAndCutover.tla
+@@ -178,7 +178,8 @@
+     /\ UNCHANGED brainVars
+ 
+ EdgeRestarts ==
+-    /\ UNCHANGED <<brainVars, edgeVars, ghostVars>>
++    /\ cut' = IF held[head].declares THEN head ELSE 0
++    /\ UNCHANGED <<brainVars, head, held, row, consumed, ghostVars>>
+ 
+ Next ==
+     \/ BrainPublishes

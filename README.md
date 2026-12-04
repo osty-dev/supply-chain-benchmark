@@ -2,7 +2,7 @@
 
 Osty (osty.dev) is a pre-install supply-chain firewall, runtime lineage, upgrade intelligence, and policy-governed fleet remediation platform for cloud-native software fleets.
 
-This repository publishes Osty's adversarial benchmark: 15 attack scenarios (`a01` to `a15`) aimed at Osty's own firewall, backport triage, migration verifier, kill switch and air gap, plus 2 TLA+ models with 12 mutants that the model checker must kill.
+This repository publishes Osty's adversarial benchmark: 15 attack scenarios (`a01` to `a15`) aimed at Osty's own firewall, backport triage, migration verifier, kill switch and air gap, plus 9 TLA+ models with 78 mutants that the model checker must kill.
 Each scenario records the attack it stages, the deterministic invariant it asserts, the component under test and the exact command that runs it.
 The human-readable version is <https://osty.dev/benchmarks>.
 
@@ -11,7 +11,7 @@ The human-readable version is <https://osty.dev/benchmarks>.
 | Path | What it is | License |
 | --- | --- | --- |
 | `dataset.json` | The benchmark dataset, byte-for-byte the file served at <https://osty.dev/benchmarks/dataset.json> | CC-BY-4.0 |
-| `formal/tla/` | TLA+ models, TLC configs, 12 mutant patches and `verify.sh` | Apache-2.0 |
+| `formal/tla/` | TLA+ models, TLC configs, 78 mutant patches and `verify.sh` | Apache-2.0 |
 | `fixtures/package-lock.json` | npm lockfile with a clean package and the poisoned `evil-postinstall-fixture@1.2.3` | Apache-2.0 |
 | `fixtures/policy.yaml` | `.osty/policy.yaml` that passes `osty policy validate` | Apache-2.0 |
 | `fixtures/trivy-debian-backport.json` | Trivy JSON (schema v2) sample that flags CVE-2024-5535 on Debian 12 `openssl 3.0.11-1~deb12u2` | Apache-2.0 |
@@ -53,7 +53,7 @@ The script checks that:
 
 - `fixtures/policy.yaml` passes `osty policy validate`.
 - `osty verify` fails closed on `fixtures/package-lock.json` when no signed verdict is cached: exit 1, both packages quarantined.
-- `dataset.json` lists `a01` to `a15`, 2 TLA+ models and 12 mutants, and every mutant has a patch under `formal/tla/mutants/`.
+- `dataset.json` lists `a01` to `a15`, 9 TLA+ models and 78 mutants, and every mutant has a patch under `formal/tla/mutants/`.
 - `fixtures/trivy-debian-backport.json` carries the CVE-2024-5535 findings that scenario `a07` shows are fixed by the Debian backport.
 
 Set `OSTY_BIN` to use an `osty` binary that is not on `PATH`.
@@ -73,7 +73,7 @@ With Java and [`tla2tools.jar` v1.7.4](https://github.com/tlaplus/tlaplus/releas
 TLA_TOOLS_JAR=/path/to/tla2tools.jar formal/tla/verify.sh
 ```
 
-`verify.sh` model-checks both specs, fails if any checked property lacks a mutant, then applies each mutant and fails unless TLC reports the expected violation.
+`verify.sh` model-checks every spec, fails if any checked property lacks a mutant, then applies each mutant and fails unless TLC reports the expected violation.
 `scripts/verify-fixtures.sh` runs it too when `TLA_TOOLS_JAR` is set.
 
 ### Adversarial scenarios

@@ -1,0 +1,11 @@
+--- a/OfflineAuditSync.tla
++++ b/OfflineAuditSync.tla
+@@ -127,7 +127,7 @@
+     /\ link = "CONNECTED"
+     /\ acks[e] # "NONE"
+     /\ audit' = [audit EXCEPT ![e] = IF audit[e] = "PENDING" THEN SettleFromAck(acks[e]) ELSE audit[e]]
+-    /\ inFlight' = inFlight \ {e}
++    /\ inFlight' = IF acks[e] \in TransientClasses THEN inFlight ELSE inFlight \ {e}
+     /\ acks' = [acks EXCEPT ![e] = "NONE"]
+     /\ UNCHANGED <<link, requests, intrinsicallyInvalid, identityVars, transientFailures, ledger>>
+ 

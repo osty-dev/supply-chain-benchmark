@@ -1,0 +1,11 @@
+--- a/BillingWebhookAndReconcile.tla
++++ b/BillingWebhookAndReconcile.tla
+@@ -70,7 +70,7 @@
+       [] st = "PAST_DUE" /\ state = "FREE" /\ bound = s -> "FREE"
+       [] OTHER -> "INVALID"
+ 
+-Fresh(occurred) == last = 0 \/ occurred > last
++Fresh(occurred) == TRUE
+ 
+ AffectsTeamPlan(s, st, tp) == ~TeamPriceRemoved(st, tp) \/ bound = s
+ 

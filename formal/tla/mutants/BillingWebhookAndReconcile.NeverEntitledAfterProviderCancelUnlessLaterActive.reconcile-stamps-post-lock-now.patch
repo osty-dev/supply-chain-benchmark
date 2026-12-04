@@ -1,0 +1,11 @@
+--- a/BillingWebhookAndReconcile.tla
++++ b/BillingWebhookAndReconcile.tla
+@@ -162,7 +162,7 @@
+     /\ UNCHANGED <<now, providerVars, processed, orgVars, basisAt, cancelAt, priceGoneAt>>
+     /\ RecordHistory
+ 
+-ReconcileOccurredAt == fetchedAt
++ReconcileOccurredAt == IF now > last THEN now ELSE last + 1
+ 
+ ApplySnapshotUnderLock ==
+     /\ recon = "FETCHED"

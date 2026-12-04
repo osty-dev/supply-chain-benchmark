@@ -1,0 +1,14 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -140,10 +140,9 @@
+ DeployAppliedButUnavailable(t) ==
+     /\ Active(t) /\ status[t] \in RolloutSources /\ ~paused
+     /\ applied' = [applied EXCEPT ![t] = "YES"]
+-    /\ gate' = [gate EXCEPT ![t] = "ROLLED_BACK"]
+     /\ Mark(t, "FAILED") /\ Settle(t)
+     /\ halted' = TRUE
+-    /\ UNCHANGED <<upstreamUnrecorded, obs, soak, oom, promotion, holdSignal, liveSignal, wave, awaiting, releaseVars>>
++    /\ UNCHANGED <<upstreamUnrecorded, gate, obs, soak, oom, promotion, holdSignal, liveSignal, wave, awaiting, releaseVars>>
+ 
+ DeployOutcomeUnknown(t) ==
+     /\ Active(t) /\ status[t] \in RolloutSources /\ ~paused

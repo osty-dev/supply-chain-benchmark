@@ -1,0 +1,20 @@
+--- a/CampaignRunControlAndApprovalSession.tla
++++ b/CampaignRunControlAndApprovalSession.tla
+@@ -83,7 +83,7 @@
+ ApproveControl(w) == reasons' = IF AwaitsApprovalFor(w) THEN reasons \ ApprovalHolds ELSE reasons
+ 
+ Arm ==
+-    IF AwaitsApprovalFor(wave) /\ ~SessionOpen /\ nextSid \in Sids
++    IF AwaitsApprovalFor(wave) /\ waveApproval = 0 /\ nextSid \in Sids
+     THEN /\ session' = [session EXCEPT ![nextSid] = "AWAITING"]
+          /\ sessionWave' = [sessionWave EXCEPT ![nextSid] = wave]
+          /\ sessionReasons' = [sessionReasons EXCEPT ![nextSid] = reasons]
+@@ -143,7 +143,7 @@
+     /\ UNCHANGED <<wave, reasons, haltSeen, sessionVars, signed, historyVars>>
+     /\ RecordAwaiting
+ 
+-ApprovalRefused(w) == ~AwaitsApprovalFor(w) \/ ~SessionOpen
++ApprovalRefused(w) == ~AwaitsApprovalFor(w)
+ 
+ SingleApproval(w) ==
+     /\ IF SessionOpen THEN Settle(waveApproval, "APPROVED") ELSE UNCHANGED <<session, settles>>

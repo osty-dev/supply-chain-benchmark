@@ -1,0 +1,11 @@
+--- a/EdgeMergeLineageAndWorkloadBinding.tla
++++ b/EdgeMergeLineageAndWorkloadBinding.tla
+@@ -64,7 +64,7 @@
+     /\ base \in owned
+     /\ base # b
+     /\ base \notin moved
+-    /\ Claim(b, Join(lineage[base], "DETERMINISTIC"), tainted[base])
++    /\ Claim(b, "DETERMINISTIC", tainted[base])
+ 
+ ForeignPush(b) ==
+     /\ b \in owned

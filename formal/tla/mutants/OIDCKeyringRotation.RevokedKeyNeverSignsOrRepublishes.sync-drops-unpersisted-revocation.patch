@@ -1,0 +1,11 @@
+--- a/OIDCKeyringRotation.tla
++++ b/OIDCKeyringRotation.tla
+@@ -121,7 +121,7 @@
+ Overlay(r) == OverlayWith(unpersisted[r] \cup intents \cup journal[r])
+ 
+ Sync(r) ==
+-    /\ view' = [view EXCEPT ![r] = Overlay(r)]
++    /\ view' = [view EXCEPT ![r] = db]
+     /\ pubAt' = [pubAt EXCEPT ![r] = dbPubAt]
+     /\ unpersisted' = [unpersisted EXCEPT ![r] = {k \in unpersisted[r] : db[k].st # "REVOKED"}]
+     /\ journal' = [journal EXCEPT ![r] = {k \in journal[r] : ~(db[k].st = "REVOKED" /\ k \in intents)}]

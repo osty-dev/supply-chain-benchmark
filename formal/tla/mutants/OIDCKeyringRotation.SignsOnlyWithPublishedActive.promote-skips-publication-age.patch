@@ -1,0 +1,11 @@
+--- a/OIDCKeyringRotation.tla
++++ b/OIDCKeyringRotation.tla
+@@ -67,7 +67,7 @@
+     /\ earlyRetired' = earlyRetired \cup
+            {k \in Keys : db[k].st = "RETIRING" /\ db'[k].st = "RETIRED" /\ now < retiringSince[k] + MinRetiringPublication}
+ 
+-ScheduledPublicationAged(publishedAt, since) == publishedAt >= since + MinPendingPublication
++ScheduledPublicationAged(publishedAt, since) == TRUE
+ 
+ EmergencyPublicationAged(publishedAt, since) == publishedAt >= since + MinStandbyPublication
+ 

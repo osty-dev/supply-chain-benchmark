@@ -1,0 +1,11 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -126,7 +126,7 @@
+     /\ Mark(t, "DEPLOYED") /\ Settle(t)
+     /\ UNCHANGED <<dispatchVars, canaryVars, waveVars>>
+ 
+-HoldIfUnrecorded(recorded) == halted' = (halted \/ ~recorded)
++HoldIfUnrecorded(recorded) == halted' = halted
+ 
+ DeployCanary(t, recorded) ==
+     /\ Active(t) /\ status[t] \in RolloutSources /\ ~paused

@@ -1,0 +1,11 @@
+--- a/OfflineAuditSync.tla
++++ b/OfflineAuditSync.tla
+@@ -86,7 +86,7 @@
+     /\ acks[e] = "NONE"
+     /\ requests' = requests \ {e}
+     /\ CASE ~identityActive ->
+-              /\ acks' = [acks EXCEPT ![e] = "RETRYABLE"]
++              /\ acks' = [acks EXCEPT ![e] = "PERMANENT"]
+               /\ UNCHANGED ledger
+          [] e \in ledger \/ ~intrinsicallyInvalid[e] ->
+               /\ ledger' = ledger \cup {e}

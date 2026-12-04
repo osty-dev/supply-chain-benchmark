@@ -1,0 +1,10 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -53,7 +53,6 @@
+ OfferedFloors == BrainSignedFloors \cup AttackerForgedFloors
+ 
+ AcceptsFloor(claim, e) ==
+-    /\ claim.signed
+     /\ claim.eco = e
+     /\ claim.floor > Cursor(e)
+ 

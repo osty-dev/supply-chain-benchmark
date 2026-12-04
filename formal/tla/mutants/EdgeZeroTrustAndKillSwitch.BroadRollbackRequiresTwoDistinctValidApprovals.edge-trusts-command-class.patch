@@ -1,0 +1,11 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -60,7 +60,7 @@
+ ClassRank(c) == CASE c = "NONPROD" -> 0 [] c = "PROD" -> 1 [] OTHER -> 2
+ MaxClass(a, b) == IF ClassRank(a) >= ClassRank(b) THEN a ELSE b
+ InventoryClass(t) == IF inventory[t] = "UNKNOWN" THEN "TIER0" ELSE inventory[t]
+-LabelledClass(labels, t) == MaxClass(labels[t], InventoryClass(t))
++LabelledClass(labels, t) == labels[t]
+ EdgeClass(key, t) == LabelledClass(claimedClass[key], t)
+ StoredBy(t) == {k \in RollbackKeys : t \in commandScope[k]}
+ StoredClass(t) ==

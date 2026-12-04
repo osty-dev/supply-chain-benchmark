@@ -1,11 +1,11 @@
 --- a/CampaignWaveAndCanary.tla
 +++ b/CampaignWaveAndCanary.tla
-@@ -176,7 +176,7 @@
+@@ -235,7 +235,7 @@
  WaveSettled == \A t \in Targets : WaveOf[t] = wave => done[t]
  
  AdvanceWave ==
 -    /\ awaiting = 0 /\ wave < MaxWave /\ WaveSettled
 +    /\ awaiting = 0 /\ wave < MaxWave
-     /\ IF halted
+     /\ IF halted \/ paused
         THEN /\ awaiting' = wave + 1
-             /\ UNCHANGED <<wave, halted>>
+             /\ haltedAwait' = halted

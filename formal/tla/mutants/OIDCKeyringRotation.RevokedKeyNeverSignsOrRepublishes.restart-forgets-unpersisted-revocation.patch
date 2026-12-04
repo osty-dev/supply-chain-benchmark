@@ -1,0 +1,17 @@
+--- a/OIDCKeyringRotation.tla
++++ b/OIDCKeyringRotation.tla
+@@ -132,11 +132,12 @@
+ ReplicaRestarts(r) ==
+     /\ restarts < MaxRestarts
+     /\ restarts' = restarts + 1
+-    /\ view' = [view EXCEPT ![r] = OverlayWith(intents \cup journal[r])]
++    /\ view' = [view EXCEPT ![r] = OverlayWith({})]
++    /\ journal' = [journal EXCEPT ![r] = {}]
+     /\ pubAt' = [pubAt EXCEPT ![r] = dbPubAt]
+     /\ unpersisted' = [unpersisted EXCEPT ![r] = {}]
+     /\ fresh' = [fresh EXCEPT ![r] = TRUE]
+-    /\ UNCHANGED <<handoffs, revocations, now, leader, storeVars, journal, firstObserved, badSigns>>
++    /\ UNCHANGED <<handoffs, revocations, now, leader, storeVars, firstObserved, badSigns>>
+     /\ RecordHistory
+ 
+ FlushJournal(r) ==

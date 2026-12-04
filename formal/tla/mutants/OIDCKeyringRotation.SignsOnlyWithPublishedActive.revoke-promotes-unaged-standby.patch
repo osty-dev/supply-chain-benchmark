@@ -1,0 +1,11 @@
+--- a/OIDCKeyringRotation.tla
++++ b/OIDCKeyringRotation.tla
+@@ -69,7 +69,7 @@
+ 
+ ScheduledPublicationAged(publishedAt, since) == publishedAt >= since + MinPendingPublication
+ 
+-EmergencyPublicationAged(publishedAt, since) == publishedAt >= since + MinStandbyPublication
++EmergencyPublicationAged(publishedAt, since) == TRUE
+ 
+ PublicationAged(path, publishedAt, since) ==
+     IF path = "emergency" THEN EmergencyPublicationAged(publishedAt, since) ELSE ScheduledPublicationAged(publishedAt, since)

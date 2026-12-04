@@ -1,0 +1,11 @@
+--- a/IntelBundleAndCutover.tla
++++ b/IntelBundleAndCutover.tla
+@@ -47,7 +47,7 @@
+ 
+ ApplyRecord(e, r) ==
+     CASE r.kind = "auto" ->
+-            [e EXCEPT !.row = [sev |-> r.sev, canary |-> e.row.canary \/ r.canary, ovr |-> 0],
++            [e EXCEPT !.row = [sev |-> r.sev, canary |-> r.canary, ovr |-> 0],
+                       !.canarySeen = e.canarySeen \/ r.canary]
+       [] r.kind = "override" /\ e.row.ovr # r.ovr ->
+             LET clears == r.sev # Top

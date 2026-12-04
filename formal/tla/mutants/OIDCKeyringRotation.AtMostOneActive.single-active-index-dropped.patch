@@ -1,0 +1,10 @@
+--- a/OIDCKeyringRotation.tla
++++ b/OIDCKeyringRotation.tla
+@@ -84,7 +84,6 @@
+ 
+ StoreGuardsAdmit(changed, next, path, recorded) ==
+     /\ \A k \in changed : db[k].st = next[k].st \/ <<db[k].st, next[k].st>> \in KeyEdges
+-    /\ Cardinality({k \in Keys : (IF k \in changed THEN next[k] ELSE db[k]).st = "ACTIVE"}) <= 1
+     /\ \A k \in changed \cap recorded : ~(next[k].st \in Servable /\ next[k].ps # 0)
+     /\ \A k \in Activated(changed, next) : next[k].ps # 0 /\ PublicationAged(path, dbPubAt, next[k].ps)
+     /\ path = "emergency" /\ Activated(changed, next) # {} =>

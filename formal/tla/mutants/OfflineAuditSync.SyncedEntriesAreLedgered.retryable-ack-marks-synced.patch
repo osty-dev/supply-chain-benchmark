@@ -1,0 +1,11 @@
+--- a/OfflineAuditSync.tla
++++ b/OfflineAuditSync.tla
+@@ -121,7 +121,7 @@
+ SettleFromAck(outcome) ==
+     CASE outcome = "ACK" -> "SYNCED"
+       [] outcome = "PERMANENT" -> "REJECTED"
+-      [] OTHER -> "PENDING"
++      [] OTHER -> "SYNCED"
+ 
+ ReceiveAck(e) ==
+     /\ link = "CONNECTED"

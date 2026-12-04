@@ -1,0 +1,11 @@
+--- a/OfflineAuditSync.tla
++++ b/OfflineAuditSync.tla
+@@ -120,7 +120,7 @@
+ 
+ SettleFromAck(outcome) ==
+     CASE outcome = "ACK" -> "SYNCED"
+-      [] outcome = "PERMANENT" -> "REJECTED"
++      [] outcome \in {"PERMANENT", "UNSPECIFIED"} -> "REJECTED"
+       [] OTHER -> "PENDING"
+ 
+ ReceiveAck(e) ==

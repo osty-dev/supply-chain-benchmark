@@ -1,0 +1,11 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -263,7 +263,7 @@
+         /\ audit' = [audit EXCEPT ![key] = "SYNCED"]
+     /\ UNCHANGED <<verdictVars, killVars, busVars, link, campaignVars>>
+ 
+-EdgeAdmitsLanding == ~EdgeHoldsFreeze
++EdgeAdmitsLanding == TRUE
+ 
+ CampaignStep(from, to) ==
+     /\ link = "CONNECTED" /\ pr = from

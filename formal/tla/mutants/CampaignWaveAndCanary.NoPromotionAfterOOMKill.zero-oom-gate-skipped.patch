@@ -1,19 +1,11 @@
 --- a/CampaignWaveAndCanary.tla
 +++ b/CampaignWaveAndCanary.tla
-@@ -126,13 +126,13 @@
-     /\ CASE obs[t] = "NO_PROVIDER" ->
-                 /\ gate' = [gate EXCEPT ![t] = "HOLD"]
-                 /\ UNCHANGED <<targetVars, obs, soak, oom, promotion, holdSignal, liveSignal, waveVars>>
--         [] ObservableOOM(t) \/ (obs[t] = "OK" /\ regression) ->
-+         [] obs[t] = "OK" /\ regression ->
-                 /\ RollBack(t)
-                 /\ UNCHANGED <<obs, soak, oom, promotion, holdSignal, liveSignal, wave, awaiting, approved, liveApproved, resumed>>
--         [] obs[t] = "LOW_TRAFFIC" /\ ~ObservableOOM(t) /\ SoakComplete(t, claimedFinal) ->
-+         [] obs[t] = "LOW_TRAFFIC" /\ SoakComplete(t, claimedFinal) ->
-                 /\ gate' = [gate EXCEPT ![t] = "HOLD"]
-                 /\ UNCHANGED <<targetVars, obs, soak, oom, promotion, holdSignal, liveSignal, waveVars>>
--         [] obs[t] = "OK" /\ ~ObservableOOM(t) /\ ~regression /\ SoakComplete(t, claimedFinal) ->
-+         [] obs[t] = "OK" /\ ~regression /\ SoakComplete(t, claimedFinal) ->
-                 /\ gate' = [gate EXCEPT ![t] = "PROMOTED"]
-                 /\ promotion' = [promotion EXCEPT ![t] = "observed"]
-                 /\ UNCHANGED <<targetVars, obs, soak, oom, holdSignal, liveSignal, waveVars>>
+@@ -173,7 +173,7 @@
+ 
+ ObservableOOM(t) == oom[t] /\ obs[t] # "NO_PROVIDER"
+ 
+-OOMGateTrips(t) == ZeroOOMKills /\ ObservableOOM(t)
++OOMGateTrips(t) == FALSE
+ 
+ TLSGateTrips(t) == TLSHandshakeGated /\ obs[t] = "TLS_FAILING"
+ 

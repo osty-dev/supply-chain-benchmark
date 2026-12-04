@@ -1,0 +1,11 @@
+--- a/EdgeZeroTrustAndKillSwitch.tla
++++ b/EdgeZeroTrustAndKillSwitch.tla
+@@ -52,7 +52,7 @@
+ 
+ Max(a, b) == IF a >= b THEN a ELSE b
+ 
+-VerifiedAttestations(S) == {x \in attestations : x.valid /\ S \subseteq x.scope}
++VerifiedAttestations(S) == {x \in attestations : x.valid}
+ PolicyDualControlSatisfied(S) == Cardinality({a.op : a \in VerifiedAttestations(S)}) >= 2
+ RollbackPlan == {t \in Targets : plan[t] = "ROLLBACK"}
+ ContainPlan == {t \in Targets : plan[t] = "CONTAIN"}

@@ -1,0 +1,21 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -267,14 +267,15 @@
+     /\ UNCHANGED <<targetVars, canaryVars, wave, awaiting, releaseVars>>
+ 
+ ContinueWave ==
+-    /\ awaiting # 0 /\ ~paused
+-    /\ awaiting \in approved \/ ~halted
++    /\ awaiting # 0
++    /\ awaiting \in approved \/ (~halted /\ ~paused)
++    /\ paused' = FALSE
+     /\ wave' = awaiting
+     /\ awaiting' = 0
+     /\ halted' = FALSE
+     /\ haltedAwait' = FALSE
+     /\ resumed' = IF halted THEN resumed \cup {awaiting} ELSE resumed
+-    /\ UNCHANGED <<targetVars, canaryVars, approved, haltApproved, paused, closed>>
++    /\ UNCHANGED <<targetVars, canaryVars, approved, haltApproved, closed>>
+ 
+ CloseCampaign ==
+     /\ ~closed /\ wave = MaxWave /\ awaiting = 0 /\ WaveSettled /\ ~paused

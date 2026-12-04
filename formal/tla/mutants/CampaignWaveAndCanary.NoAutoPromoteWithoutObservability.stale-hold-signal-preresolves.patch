@@ -1,6 +1,6 @@
 --- a/CampaignWaveAndCanary.tla
 +++ b/CampaignWaveAndCanary.tla
-@@ -138,7 +138,7 @@
+@@ -196,7 +196,7 @@
                  /\ UNCHANGED <<targetVars, obs, soak, oom, holdSignal, liveSignal, waveVars>>
           [] OTHER -> UNCHANGED vars
  

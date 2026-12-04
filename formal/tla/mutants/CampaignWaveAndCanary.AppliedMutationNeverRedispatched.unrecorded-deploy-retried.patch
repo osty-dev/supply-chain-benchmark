@@ -1,0 +1,11 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -133,7 +133,7 @@
+     /\ upstreamUnrecorded' = (upstreamUnrecorded \/ (~recorded /\ WaveOf[t] < MaxWave))
+     /\ applied' = [applied EXCEPT ![t] = "YES"]
+     /\ HoldIfUnrecorded(recorded)
+-    /\ Mark(t, "CANARY_SOAK")
++    /\ IF recorded THEN Mark(t, "CANARY_SOAK") ELSE UNCHANGED status
+     /\ gate' = [gate EXCEPT ![t] = "SOAKING"]
+     /\ UNCHANGED <<done, obs, soak, oom, promotion, holdSignal, liveSignal, wave, awaiting, releaseVars>>
+ 

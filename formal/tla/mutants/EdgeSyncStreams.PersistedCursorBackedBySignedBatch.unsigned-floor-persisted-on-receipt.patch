@@ -1,0 +1,19 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -130,12 +130,13 @@
+     /\ \/ /\ Cursor(e) >= EvictedThrough(e)
+           /\ StreamPos(e, Cursor(e) + 1) <= published
+           /\ OpenStream(e, Cursor(e) + 1)
+-          /\ UNCHANGED provisional
++          /\ UNCHANGED <<provisional, skips, ledgered, maxCursor>>
+        \/ \E claim \in OfferedFloors :
+           /\ AcceptsFloor(claim, e)
+-          /\ provisional' = claim.floor
++          /\ RecordFloorSkip(e, claim.floor)
+           /\ OpenStream(e, claim.floor + 1)
+-    /\ UNCHANGED <<brainVars, nsDurable, detLast, detAlerts, primed, pendingDetector, auditDurable, auditVolatile, ghostVars>>
++          /\ UNCHANGED provisional
++    /\ UNCHANGED <<brainVars, stored, blocks, subscribed, detLast, detAlerts, primed, pendingDetector, auditDurable, auditVolatile, sentEver, verifiedHead>>
+ 
+ ConfirmFloor ==
+     /\ provisional # 0

@@ -1,0 +1,11 @@
+--- a/CampaignWaveAndCanary.tla
++++ b/CampaignWaveAndCanary.tla
+@@ -222,7 +222,7 @@
+                 /\ UNCHANGED <<targetVars, obs, oom, promotion, waveVars>>
+ 
+ FinishRollout(t) ==
+-    /\ gate[t] = "PROMOTED" /\ status[t] = "CANARY_SOAK" /\ ~done[t] /\ ~paused
++    /\ gate[t] = "PROMOTED" /\ status[t] = "CANARY_SOAK" /\ ~done[t]
+     /\ Mark(t, "DEPLOYED") /\ Settle(t)
+     /\ UNCHANGED <<dispatchVars, canaryVars, waveVars>>
+ 

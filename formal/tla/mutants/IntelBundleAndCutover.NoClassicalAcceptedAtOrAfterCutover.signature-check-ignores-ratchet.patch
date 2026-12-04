@@ -1,0 +1,13 @@
+--- a/IntelBundleAndCutover.tla
++++ b/IntelBundleAndCutover.tla
+@@ -36,9 +36,7 @@
+ Edge == [head |-> head, held |-> held, cut |-> cut, row |-> row, consumed |-> consumed, applied |-> applied, canarySeen |-> canarySeen]
+ 
+ SigOK(e, b) ==
+-    IF e.cut # 0 /\ b.seq >= e.cut
+-    THEN b.signer = "hybrid"
+-    ELSE b.declares => b.signer = "hybrid"
++    b.declares => b.signer = "hybrid"
+ 
+ RecordOK(e, r) ==
+     CASE r.kind = "auto" -> r.sev >= e.row.sev

@@ -1,0 +1,10 @@
+--- a/EdgeMergeLineageAndWorkloadBinding.tla
++++ b/EdgeMergeLineageAndWorkloadBinding.tla
+@@ -91,7 +91,6 @@
+ MergePR(b) ==
+     /\ b \in opened
+     /\ b \notin merged
+-    /\ b \notin moved
+     /\ Join(prLineage[b], lineage[b]) = "DETERMINISTIC"
+     /\ merged' = merged \cup {b}
+     /\ UNCHANGED <<branchVars, opened, prLineage, foreignPRs, workloadVars>>

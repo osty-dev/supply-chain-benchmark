@@ -1,0 +1,11 @@
+--- a/EdgeSyncStreams.tla
++++ b/EdgeSyncStreams.tla
+@@ -237,7 +237,7 @@
+ Acknowledge ==
+     /\ \E m \in net :
+         /\ m.kind = "ack"
+-        /\ synced' = synced \cup m.seqs
++        /\ synced' = synced \cup (1..appended)
+         /\ Release(m.id)
+         /\ net' = net \ {m}
+     /\ UNCHANGED <<brainVars, nsDurable, nsVolatile, appended, received, connected, ghostVars>>
