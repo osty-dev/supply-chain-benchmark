@@ -6,6 +6,17 @@ This repository publishes Osty's adversarial benchmark: 15 attack scenarios (`a0
 Each scenario records the attack it stages, the deterministic invariant it asserts, the component under test and the exact command that runs it.
 The human-readable version is <https://osty.dev/benchmarks>.
 
+## What this benchmark evaluates
+
+Most software supply-chain security benchmarks only measure static CVE recall on synthetic SBOMs.
+This benchmark tests end-to-end defenses against real-world supply-chain failure modes across five categories:
+
+- **Malicious package detonation and exfiltration (`a03` to `a06`)**: Honey-secret DNS and HTTPS exfiltration, differential behavioral baselines without false positives, artifact-versus-source pipeline compromise (build tampering), and zero-knowledge dependency confusion.
+- **False-positive elimination and reachability (`a07` to `a09`)**: Debian backport truth (`CVE-2024-5535` on `openssl 3.0.11-1~deb12u2`), ELF glibc floor and license rug-pull checks, and native-compiler reachability with breaking call-site detection.
+- **Runtime lineage and stale deploy detection (`a01`, `a02`, `a13`)**: Wazuh host lineage, unmanaged runtime mutation drift, multi-stage build separation, and scale-to-zero ghost workloads.
+- **Safe automated remediation and prompt-injection defense (`a10`, `a12`)**: Defeating changelog prompt injection with a deterministic Policy Patch Verifier, plus stateful-safe kill switches and flake classification.
+- **Zero-trust edge, air gap and multi-tenant isolation (`a11`, `a14`, `a15`)**: Defeating a compromised control plane at the edge, sovereign offline air-gapped verification, and multi-org RBAC isolation.
+
 ## Contents
 
 | Path | What it is | License |
