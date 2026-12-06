@@ -13,7 +13,7 @@
   "verification": {
     "all": "mise run test:adversarial && mise run verify:formal",
     "adversarial": "go test -count=1 -tags adversarial ./lab/adversarial/...",
-    "formal": "formal/tla/verify.sh with TLA_TOOLS_JAR pointing at tla2tools.jar v1.7.4",
+    "formal": "formal/tla/verify.sh with TLA_TOOLS_JAR pointing at tla2tools.jar 2026.12.06.053005",
     "requirements": [
       "Go toolchain",
       "Docker Compose services started by mise run compose:up (Postgres and MinIO)",
@@ -321,7 +321,7 @@
       "run": {
         "statesGenerated": 16656036,
         "distinctStates": 2496888,
-        "depth": 29
+        "depth": 28
       },
       "properties": [
         {
@@ -424,7 +424,7 @@
           "mutants": [
             {
               "name": "disconnect-drops-unsynced",
-              "counterexampleStates": 16
+              "counterexampleStates": 15
             }
           ]
         }
@@ -858,7 +858,7 @@
           "mutants": [
             {
               "name": "held-sequence-upserted",
-              "counterexampleStates": 6
+              "counterexampleStates": 4
             }
           ]
         },
@@ -869,7 +869,7 @@
           "mutants": [
             {
               "name": "replayed-held-bundle-rewinds-head",
-              "counterexampleStates": 6
+              "counterexampleStates": 3
             }
           ]
         },
@@ -902,7 +902,7 @@
           "mutants": [
             {
               "name": "automated-record-overwrites-canary",
-              "counterexampleStates": 5
+              "counterexampleStates": 4
             }
           ]
         },
@@ -998,7 +998,7 @@
           "mutants": [
             {
               "name": "release-keeps-sequences-in-flight",
-              "counterexampleStates": 5
+              "counterexampleStates": 4
             }
           ]
         },
@@ -1087,7 +1087,7 @@
           "mutants": [
             {
               "name": "permanent-rejection-stays-pending",
-              "counterexampleStates": 15
+              "counterexampleStates": 12
             },
             {
               "name": "retryable-rejection-stays-in-flight",
@@ -1167,12 +1167,12 @@
   },
   "lastRun": {
     "date": "2026-11-29",
-    "formalDate": "2026-12-03",
+    "formalDate": "2026-12-06",
     "scenariosPassed": 15,
     "testsPassed": 16,
     "testsFailed": 0,
     "formalModelsChecked": 9,
     "mutantsKilled": 78,
-    "toolchain": "go test -tags adversarial against Docker Compose Postgres 17, MinIO and Temporal; TLC from tla2tools.jar v1.7.4"
+    "toolchain": "go test -tags adversarial against Docker Compose Postgres 17, MinIO and Temporal; TLC from tla2tools.jar 2026.12.06.053005"
   }
 }

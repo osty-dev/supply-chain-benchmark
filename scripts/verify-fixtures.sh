@@ -106,5 +106,5 @@ if [ -n "${TLA_TOOLS_JAR:-}" ] && [ -f "$TLA_TOOLS_JAR" ]; then
 	"$root/formal/tla/verify.sh"
 	pass "TLC checked every model and killed every mutant"
 else
-	printf 'SKIP formal/tla/verify.sh: set TLA_TOOLS_JAR to tla2tools.jar v1.7.4 to model-check the specs\n'
+	printf 'SKIP formal/tla/verify.sh: set TLA_TOOLS_JAR to tla2tools.jar 2026.12.06.053005 to model-check the specs\n'
 fi

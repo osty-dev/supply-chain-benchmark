@@ -78,7 +78,7 @@ osty verify --lockfile fixtures/package-lock.json --cache edge-cache.sqlite --po
 
 ### Formal models
 
-With Java and [`tla2tools.jar` v1.7.4](https://github.com/tlaplus/tlaplus/releases/tag/v1.7.4):
+With Java and [`tla2tools.jar` 2026.12.06.053005](https://github.com/osty-dev/supply-chain-benchmark/releases/tag/tla2tools-2026.12.06.053005):
 
 ```bash
 TLA_TOOLS_JAR=/path/to/tla2tools.jar formal/tla/verify.sh

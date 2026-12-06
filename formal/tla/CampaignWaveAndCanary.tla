@@ -1,5 +1,5 @@
 ---------------------------- MODULE CampaignWaveAndCanary ----------------------------
-EXTENDS Naturals, FiniteSets
+EXTENDS Naturals, FiniteSets, TLC
 
 CONSTANTS UpstreamTargets, DownstreamTargets, SoakTicks, ZeroOOMKills, TLSHandshakeGated
 
@@ -340,4 +340,6 @@ PausedWaveNeverAdvances == [][paused => wave' = wave]_vars
 
 PauseClearedOnlyByResume ==
     [][paused /\ ~paused' => UNCHANGED <<targetVars, canaryVars, wave, awaiting, halted, approved, haltApproved, resumed, haltedAwait>>]_vars
+
+TargetSymmetry == Permutations(UpstreamTargets) \cup Permutations(DownstreamTargets)
 =====================================================================================
